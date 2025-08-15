@@ -1,20 +1,20 @@
 <?php
 /**
- * Core class for SSPMS Admin.
+ * Core class for SSPMS.
  *
- * Provides core functionality for admin episodes.
+ * Provides core functionality for episodes.
  *
- * @package SSPMS\Admin
+ * @package SSPMS
  */
 
-namespace SSPMS\Admin;
+namespace SSPMS;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Core class for SSPMS Admin.
+ * Core class for SSPMS.
  *
- * Provides core functionality for admin episodes.
+ * Provides core functionality for episodes.
  */
 class Core {
 
@@ -22,6 +22,12 @@ class Core {
 	 * Initialize the Core class.
 	 */
 	public static function init() {
+		require_once plugin_dir_path( __FILE__ ) . 'admin/class-settings.php';
+		require_once plugin_dir_path( __FILE__ ) . 'admin/class-validator.php';
+
+		Admin\Settings::init();
+		Admin\Validator::init();
+
 		// Register CPT and taxonomy.
 		add_action( 'init', array( __CLASS__, 'register_episode_cpt' ) );
 		add_action( 'init', array( __CLASS__, 'register_subcategory_taxonomy' ) );
@@ -128,7 +134,14 @@ class Core {
 
 		return false;
 	}
-}
 
-// Initialize the plugin.
-Core::init();
+	/**
+	 * Flush rewrite rules if CPTs are added.
+	 *
+	 * @return void
+	 */
+	public static function flush_rewrites() {
+		// Flush rewrite rules if CPTs are added.
+		flush_rewrite_rules();
+	}
+}
