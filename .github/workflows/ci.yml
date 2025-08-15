@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version: ['8.0', '8.1', '8.2']
+
+    steps:
+      - uses: actions/checkout@v3
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: mbstring, curl, xml, gd, zip
+      - run: find . -name '*.php' -exec php -l {} \;
+      - run: composer install --no-interaction --no-suggest
+      - run: composer cs
+      - run: composer phpstan
+
+  build-zip:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v3
+      - name: Create plugin zip
+        run: |
+          PLUGIN="ssp-multi-show-manage"
+          VERSION=$(grep "Version:" "${PLUGIN}.php" | awk -F': ' '{print $2}')
+          # Only include essential plugin files
+          zip -r "${PLUGIN}-${VERSION}.zip" \
+            "${PLUGIN}.php" \
+            README.txt \
+            includes/ \
+            admin/ \
+            templates/
+      - uses: actions/upload-artifact@v3
+        with:
+          name: plugin-zip
+          path: '*.zip'

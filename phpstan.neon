@@ -1,0 +1,10 @@
+parameters:
+    level: max
+    paths:
+        - includes
+        - admin
+        - meta
+    autoload_files:
+        - ssp-multi-show-manager.php
+    ignoreErrors:
+        - '#Call to an undefined function#'
