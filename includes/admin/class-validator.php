@@ -11,6 +11,9 @@ namespace SSPMS\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
+
+// TODO: Implement feed validation.
+
 /**
  * Class Validator
  *
@@ -24,7 +27,7 @@ class Validator {
 	 * Add admin hooks if needed.
 	 */
 	public static function init() {
-		// Add admin hooks if needed.
+		add_filter( 'admin_post_thumbnail_html', array( __CLASS__, 'add_validator_quick_links' ), 10, 2 );
 	}
 
 	/**
@@ -40,5 +43,3 @@ class Validator {
 		echo '</div>';
 	}
 }
-
-Validator::init();
