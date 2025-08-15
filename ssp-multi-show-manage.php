@@ -19,7 +19,11 @@
 defined( 'ABSPATH' ) || exit;
 
 // Dependency check.
-if ( ! class_exists( 'Seriously_Simple_Podcasting' ) ) {
+if ( ! function_exists( 'is_plugin_active' ) ) {
+	include_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+
+if ( ! is_plugin_active( 'seriously-simple-podcasting/seriously-simple-podcasting.php' ) ) {
 	add_action(
 		'admin_notices',
 		function () {
